@@ -984,7 +984,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(let o of documen
  let sort=document.createElement('select');sort.setAttribute('aria-label','Сортувати');
  for(let [v,t] of [['new','Нові'],['old','Старі'],['az','А→Я'],['za','Я→А']]){let o=document.createElement('option');o.value=v;o.textContent=t;sort.append(o)}
  sort.value=ec828.sort;sort.onchange=()=>{ec828.sort=sort.value;try{localStorage.setItem('ec828sort',sort.value)}catch{}ec828redo()};
- $('filter').hidden=true;$('filter').style.display='none';row.append(ec828multi('Категорія','cats',()=>[...new Set(db.cards.filter(visibleCard).flatMap(cardCategories595).concat(window.ecSection==='Усі'?textLibrary().map(x=>x.cat).filter(Boolean):[]))].sort((a,b)=>a.localeCompare(b,'uk')),true),ec828multi('Форма','shape',()=>['Округла','Овальна','Квадратна','Прямокутна','Трикутна','Видовжена','Циліндрична','Неправильна'],false,v=>{let h=ecShape596(v);if(!h)return null;let i=document.createElement('span');i.className='ec828ico';i.innerHTML=h;return i}),ec828multi('Колір','color',()=>imagePalette595().map(x=>x[0]),false,v=>{let f=imagePalette595().find(x=>x[0]===v);let i=document.createElement('span');i.className='ec828sw';i.style.background=f?f[1]:'#999';return i}),ec828multi('Тип','kind',()=>['Фото','Малюнок','Піктограма','GIF'],false),sort);
+ $('filter').hidden=true;$('filter').style.display='none';row.append(ec828multi('Категорія','cats',()=>[...new Set(db.cards.filter(visibleCard).flatMap(cardCategories595))].sort((a,b)=>a.localeCompare(b,'uk')),true),ec828multi('Форма','shape',()=>['Округла','Овальна','Квадратна','Прямокутна','Трикутна','Видовжена','Циліндрична','Неправильна'],false,v=>{let h=ecShape596(v);if(!h)return null;let i=document.createElement('span');i.className='ec828ico';i.innerHTML=h;return i}),ec828multi('Колір','color',()=>imagePalette595().map(x=>x[0]),false,v=>{let f=imagePalette595().find(x=>x[0]===v);let i=document.createElement('span');i.className='ec828sw';i.style.background=f?f[1]:'#999';return i}),ec828multi('Тип','kind',()=>['Фото','Малюнок','Піктограма','GIF'],false),sort);
  sb.after(row);ec828.ui.row=row;
  let pager=document.createElement('div');pager.id='ec828pager';let txt=document.createElement('span');
  let more=document.createElement('button');more.type='button';more.className='primary';more.onclick=()=>{ec828.n+=ec828.STEP;render()};
@@ -1002,10 +1002,7 @@ function ec828pager(){let left=ec828.total-ec828.shown;ec828.ui.txt.textContent=
 {let o=readMeta;readMeta=function(p){let m=o(p);if(m.gif&&!m.kind)m.kind='GIF';return m}}
 {let ov=visibleTexts;visibleTexts=function(){
  if(window.ecSection==='Усі'&&libraryView!=='text'){
-  if(['public','personal'].includes($('scope').value))return [];
-  if(ec828.shape.size||ec828.color.size||ec828.kind.size)return [];
-  let t=ec828terms();
-  return textLibrary().filter(x=>(!ec828.cats.size||ec828.cats.has(x.cat))&&(!t.length||t.some(q=>(String(x.name)+' '+String(x.cat||'')).toLocaleLowerCase('uk-UA').includes(q))))}
+  return []}
  return ov()}}
 render();
 
